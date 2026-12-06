@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: configserver
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # search-locations: classpath:/config
+          search-locations: file:///F:\Architect\EmbarkX-Java\config-mgmt\configserver\src\main\resources\config
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+#  cloud:
+#    config:
+#      server:
+#        git:
+#          uri: https://github.com/hemant-gajbe/app-configuration
+#          username: ${GIT_USER}
+#          password: ${GIT_TOKEN}
+#  profiles:
+#    active: jdbc
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/configdb
+#    username: root
+#    password: admin
+#    dirver-class-name: com.mysql.cj.jdbc.Driver
+#  cloud:
+#    config:
+#      server:
+#        jdbc:
+#          sql: "SELECT PROP_KEY, PROP_VALUE from PROPERTIES where APPLICATION=? and PROFILE=? and LABEL=?"
+#          default-label: main
+server:
+  port: 8888
+
+#encrypt:
+#  key: "OE329232EA6DOD73"
+
+encrypt:
+  key-store:
+    location: config-server.jks
+    password: mypass
+    alias: config-server-key

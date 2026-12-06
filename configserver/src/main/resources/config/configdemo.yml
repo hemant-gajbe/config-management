@@ -1,0 +1,18 @@
+build:
+  id: 101
+  version: 1.2.3
+  name: "Native Default-Production-Build"
+  type: "Native Default Build"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+#  build:
+#    id: 1010
+#    version: 10.2.3
+#    name: "Application"
+#    type: "Application Build"
+# --build.id=7777
